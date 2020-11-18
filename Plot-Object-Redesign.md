@@ -178,6 +178,11 @@ function update!(plot, symbolpairs...)
     # I'm imagining something like `lift` but where only one Dict is lifted and
     # then it's checked whether the changed symbols actually apply to this `lift`
 end
+
+# for example
+symbollift(dict_observable, :x, :y, :z) do x, y, z
+    # is called whenever some subset of {:x, :y, :z} is changed
+end
 ```
 
 ### Some plot objects need information about scene things like camera settings (for errorbar whiskers for example). How can a plot object hook into that while still being easily removable?
