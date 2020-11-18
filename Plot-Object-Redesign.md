@@ -160,3 +160,11 @@ function recipe(image::Image)
     return Mesh(meta(positions, color=color), faces(bound_rect))
 end
 ```
+
+# Questions
+
+### How are plot objects updated if they only have one observable? What kind of signal does an update generate and how is it picked up by other components?
+### Can multiple attributes be updated simultaneously to avoid the problem of e.g. array lengths going out of sync?
+### Some plot objects need information about scene things like camera settings (for errorbar whiskers for example). How can a plot object hook into that while still being easily removable?
+### How can backend redraws be triggered only when necessary, i.e. when plot objects change?
+### How can it be avoided to rerun conversion pipeline steps when only part of a plot objects inputs change?
